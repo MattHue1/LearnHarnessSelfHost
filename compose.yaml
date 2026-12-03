@@ -1,0 +1,72 @@
+name: learnharness-selfhost
+
+x-common-environment: &common-environment
+  NODE_ENV: production
+  HOSTNAME: 0.0.0.0
+  PORT: "3000"
+  LH_DATA_DIR: /var/lib/learnharness/data
+  LH_AUTH_FILE: /var/lib/learnharness/auth/auth.json
+
+x-learnharness: &learnharness
+  build:
+    context: .
+    dockerfile: Dockerfile
+  image: learnharness-selfhost:local
+  restart: unless-stopped
+  init: true
+  read_only: true
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  stop_grace_period: 30s
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,size=512m
+    - /app/.next/cache:rw,noexec,nosuid,size=256m
+  healthcheck:
+    test:
+      - CMD
+      - node
+      - -e
+      - "fetch('http://127.0.0.1:3000/api/settings').then((response) => { if (!response.ok) process.exit(1); }).catch(() => process.exit(1));"
+    interval: 30s
+    timeout: 5s
+    start_period: 60s
+    retries: 5
+
+services:
+  profile-1:
+    <<: *learnharness
+    environment:
+      <<: *common-environment
+      LH_ALLOWED_HOSTS: ${PROFILE_1_HOST:?Set PROFILE_1_HOST in .env}
+    ports:
+      - "127.0.0.1:${PROFILE_1_PORT:-3001}:3000"
+    volumes:
+      - ./profiles/profile-1/data:/var/lib/learnharness/data
+      - ./profiles/profile-1/auth:/var/lib/learnharness/auth
+      - ./profiles/profile-1/files:/course-files:ro
+
+  profile-2:
+    <<: *learnharness
+    environment:
+      <<: *common-environment
+      LH_ALLOWED_HOSTS: ${PROFILE_2_HOST:?Set PROFILE_2_HOST in .env}
+    ports:
+      - "127.0.0.1:${PROFILE_2_PORT:-3002}:3000"
+    volumes:
+      - ./profiles/profile-2/data:/var/lib/learnharness/data
+      - ./profiles/profile-2/auth:/var/lib/learnharness/auth
+      - ./profiles/profile-2/files:/course-files:ro
+
+  profile-3:
+    <<: *learnharness
+    environment:
+      <<: *common-environment
+      LH_ALLOWED_HOSTS: ${PROFILE_3_HOST:?Set PROFILE_3_HOST in .env}
+    ports:
+      - "127.0.0.1:${PROFILE_3_PORT:-3003}:3000"
+    volumes:
+      - ./profiles/profile-3/data:/var/lib/learnharness/data
+      - ./profiles/profile-3/auth:/var/lib/learnharness/auth
+      - ./profiles/profile-3/files:/course-files:ro

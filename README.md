@@ -18,6 +18,8 @@
 
 LearnHarness uses AI agents to plan and teach lessons from your current understanding to your goal. It builds a detailed picture of what you understand and how you reason. That picture is updated as you learn.
 
+> **Self-hosting three isolated learner profiles?** See [Three-profile self-hosting with Docker and Pangolin](SETUP_MULTI_PROFILE.md).
+
 Instead of just giving you an explanation, it uses your answers and thinking to decide what you need next. Teaching builds understanding one reasoning step at a time. Practice makes it usable. A persistent knowledge graph carries it across sessions.
 
 ![LearnHarness teaching session](docs/assets/teaching-session.png)

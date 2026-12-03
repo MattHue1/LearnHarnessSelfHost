@@ -1,0 +1,19 @@
+.git
+.github
+.next
+.env
+.env.*
+!.env.example
+node_modules
+core-plugins
+dist
+data
+profiles
+Old Notes System
+Old Notes System/**
+auth.json
+chatgpt-credentials.json*
+github-copilot-credentials.json*
+xai-credentials.json*
+*.log
+*.tsbuildinfo

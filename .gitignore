@@ -27,5 +27,8 @@ chatgpt-credentials.json*
 github-copilot-credentials.json*
 xai-credentials.json*
 
+# Three-profile self-hosting records and credentials.
+/profiles/
+
 # dev-fresh launcher scratch (fresh-user sim): disposable per launch
 .fresh-data/
